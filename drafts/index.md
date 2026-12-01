@@ -7,7 +7,7 @@ noindex: true
 sitemap: false
 ---
 
-Draft pages for review. They aren't linked from the site or the menu, and search engines are asked not to index them. Send feedback to <a href="mailto:emeraldcityapneachallenge@gmail.com">emeraldcityapneachallenge@gmail.com</a>.
+Draft pages for review. They aren't linked from the site or the menu, and search engines are asked not to index them.
 
 | Draft | Replaces | What's new |
 |---|---|---|
