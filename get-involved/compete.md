@@ -11,6 +11,7 @@ If you're looking for details about a specific competition, see the [upcoming ev
 
 In order to register and document your dive with AIDA, you will need to be a member of your AIDA National. Please do this at least a month in advance. You will likely need to contact your National directly in order to get registered and active in [AIDA](https://www.aidainternational.org/).
 
+Here are some common AIDA nationals for past ECAC athletes.
 - USA National: [usafreediving.com/membership](https://usafreediving.com/membership/)
 - Canada National: [aidacanada.org/membership](https://www.aidacanada.org/membership)
 
