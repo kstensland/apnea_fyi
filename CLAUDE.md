@@ -30,6 +30,7 @@ Write for readers new to competition freediving. Verify AIDA rules against AIDA'
 | Past event pages | `_past_events/*.md`, layout `past_event` | `/events/past/<name>/` |
 | Get Involved (placeholder) | `get-involved/index.md` | `/get-involved/` |
 | Compete, Volunteer, Sponsor (placeholders), Judge and Safety (real text) | `get-involved/<name>.md` | `/get-involved/<name>/` |
+| Hidden drafts for review (noindex, not in sitemap or menu): Compete, AIDA Rules, First Competition Guide, Safety, About, from the athlete info packet. To publish: move each into place (rules and first-competition go to `get-involved/` with permalinks `/get-involved/compete/rules/` and `/get-involved/compete/first-competition/`), drop the draft note, `noindex` and `sitemap: false`, change `/drafts/...` links to the real URLs, add Rules to `_data/menu.yml`, and add the "what you need to compete" line under Register in `_layouts/event.html`. Then delete `drafts/`. | `drafts/*.md` | `/drafts/` and `/drafts/<name>/` |
 | Competitions (upcoming and past competitions) | `competitions.md` | `/events/competitions/` |
 | Other Events (placeholder) | `other_events.md` | `/events/other/` |
 | Contact (email form) | `contact.md` | `/contact/` |
