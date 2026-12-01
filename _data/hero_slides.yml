@@ -24,12 +24,11 @@
   alt: "Two smiling freedivers in wetsuits sitting on the side of a boat, with a volunteer and competition judges behind them"
   text: "Friendly environment that welcomes new and experienced freediving athletes."
 
-- image: /assets/images/hero_crew_2000.jpg
+- image: /assets/images/nov_2026_pool_crew.jpg
   srcset:
-    - { image: /assets/images/hero_crew_1200.jpg, width: 1200 }
-    - { image: /assets/images/hero_crew_2000.jpg, width: 2000 }
+    - { image: /assets/images/nov_2026_pool_crew_1200.jpg, width: 1200 }
+    - { image: /assets/images/nov_2026_pool_crew.jpg, width: 2000 }
   width: 2000
-  height: 1506
-  position: "50% 22%"
-  alt: "Competition crew in Safety and Volunteer shirts on a boat, with two freedivers in ECAC shirts sitting on its edge"
+  height: 1125
+  alt: "Athletes and volunteers in Emerald City Apnea Challenge shirts posing together on the pool deck at the Snohomish Aquatic Center"
   text: "Don't want to compete? Come be a volunteer!"
