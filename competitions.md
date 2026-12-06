@@ -8,6 +8,6 @@ layout: page
 article_class: menu-text
 ---
 
-Emerald City Apnea Challenge hosts AIDA freediving competitions: depth in Puget Sound and Lake Washington, and pool in Snohomish, WA. Open a competition for its date, location and registration link, or for its official results.
+Emerald City Apnea Challenge hosts freediving competitions in the greater Seattle area. We typically host two to three pool competitions and one depth competition annually. Open an event for its date, location, map and registration link. Past events have official AIDA results, photos and livestreams.
 
 {% include event_lists.html noun="Competitions" %}
