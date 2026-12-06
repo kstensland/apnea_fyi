@@ -43,4 +43,6 @@ photos:
 
 If you would like to safety at one of our competitions, please email us your AIDA safety profile. If there is a specific competition you’d like to safety at, please include that in the email as well.
 
+If you are not yet an official AIDA Safety and would like to become one, please look on AIDA International to [find an instructor](https://www.aidainternational.org/Instructors/?find=by_courses) running a Pool or Depth Safety Course. You will have to have a minimum of an AIDA2 or equivalent certification and be able to complete the skills listed on the course descriptions.
+
 Questions? Email us at <a href="mailto:emeraldcityapneachallenge@gmail.com">emeraldcityapneachallenge@gmail.com</a>.
