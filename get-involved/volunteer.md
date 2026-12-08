@@ -57,6 +57,37 @@ Questions? Email us at <a href="mailto:emeraldcityapneachallenge@gmail.com">emer
 
 ## Announcer
 
+Four minutes before the start of the next performance, announce the name of the athlete(s), the country they are representing, their announced performance, and the discipline they are performing. For example:
+
+<p class="announcer-script">“Next up is Steven Stevens representing the United States with an announced performance of 45 meters in dynamic without fins.”</p>
+
+Then beginning at two minutes before the start of the next performance, follow the script at the correct times:
+
+<p class="announcer-script">“2 minutes to official top, 1 minute 30, 1 minute, 30 seconds, 20, 10, 5, 4, 3, 2, 1, official top, plus 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 25, 26, 27, 28, 29, 30, start cancelled.”</p>
+
+You will need to be loud and clear, and aware of the time. Please review the start list ahead of time in case you need clarification on name pronunciations. Below is the discipline abbreviation to the discipline name.
+
+<div class="disciplines">
+  <section>
+    <h3>Pool</h3>
+    <dl>
+      <dt>STA</dt><dd>Static</dd>
+      <dt>DNF</dt><dd>Dynamic without fins</dd>
+      <dt>DYN</dt><dd>Dynamic with fins</dd>
+      <dt>DYNB</dt><dd>Dynamic with bi-fins</dd>
+    </dl>
+  </section>
+  <section>
+    <h3>Depth</h3>
+    <dl>
+      <dt>FIM</dt><dd>Free Immersion</dd>
+      <dt>CNF</dt><dd>Constant weight without fins</dd>
+      <dt>CWT</dt><dd>Constant weight with fins</dd>
+      <dt>CWTB</dt><dd>Constant weight with bi-fins</dd>
+    </dl>
+  </section>
+</div>
+
 ## Photographer
 
 ## Check-in

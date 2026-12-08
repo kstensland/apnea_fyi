@@ -172,3 +172,52 @@ a.title
   font-size: .9em
   font-style: italic
   opacity: .75
+
+// The Volunteer page's Announcer section: the countdown script, set off so
+// it's easy to find while reading it aloud.
+.announcer-script
+  margin: 1em 0
+  padding: .8em 1.2em
+  border-left: 3px solid $link-color
+  background: reduce(6)
+  font-size: 1.05em
+  line-height: 1.7
+  text-align: left
+
+// Discipline abbreviations and their names: Pool and Depth side by side on
+// wide screens, stacked on phones. Each abbreviation sits in a fixed-width
+// column so the names line up.
+.disciplines
+  display: grid
+  grid-template-columns: repeat(auto-fit, minmax(15em, 1fr))
+  gap: 1em 1.5em
+  margin: 1.25em 0
+
+  section
+    padding: .9em 1.2em
+    border-radius: 4px
+    background: reduce(6)
+    box-shadow: 0 0 0 1px reduce(12) inset
+
+  h3
+    margin: 0 0 .5em
+    font-family: "Raleway", "Helvetica Neue", Arial, sans-serif
+    font-size: .85em
+    font-weight: 400
+    letter-spacing: .12em
+    text-transform: uppercase
+    opacity: .7
+
+  dl
+    display: grid
+    grid-template-columns: 4.2em 1fr
+    gap: .45em .75em
+    margin: 0
+
+  dt
+    font-weight: 700
+    letter-spacing: .04em
+    color: $link-color
+
+  dd
+    margin: 0
