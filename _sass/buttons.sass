@@ -33,19 +33,52 @@
     outline: 2px solid $link-color
     outline-offset: 3px
 
-// Back to top (pages with `outline: true`, see _layouts/page.html): the
-// outlined button, fixed at the bottom right on a dark backing so it reads
-// over the text. Hidden until the "On this page" box scrolls away.
+// Back to top (pages with `outline: true`, see _layouts/page.html): a round
+// version of the outlined button, with a thin up chevron. Like the outlined
+// buttons, its thin light border brightens and it fills white on hover.
+// Fixed at the bottom right, hidden until the "On this page" box scrolls away.
 .back-to-top
   position: fixed
   right: 1.25em
   bottom: 1.25em
   z-index: 5
-  background: rgba($dark, .85)
+  display: flex
+  align-items: center
+  justify-content: center
+  width: 2.6em
+  height: 2.6em
+  border: 1px solid rgba($light, .6)
+  border-radius: 50%
+  // A dark backing so it reads over the text.
+  background: rgba($dark, .95)
+  color: $light
   opacity: 0
   visibility: hidden
   transform: translateY(.5em)
   transition: background .2s, color .2s, border-color .2s, opacity .25s, transform .25s, visibility 0s .25s
+
+  svg
+    width: 1.6em
+    height: 1.6em
+
+  path
+    fill: none
+    stroke: currentColor
+    stroke-width: 1.5
+    stroke-linecap: round
+    stroke-linejoin: round
+
+  &:hover, &:focus-visible
+    border-color: $light
+    background: $light
+    color: #050b12
+
+  &:active
+    background: rgba($light, .85)
+
+  &:focus-visible
+    outline: 2px solid $link-color
+    outline-offset: 3px
 
   &.is-visible
     opacity: 1

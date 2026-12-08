@@ -31,7 +31,11 @@ layout: default
   {%- endfor %}
   <!-- Back to top: fixed at the bottom right, shown once the outline has
        scrolled out of view. -->
-  <a class="outline-button back-to-top" href="#" aria-label="Back to top">↑ Top</a>
+  <a class="back-to-top" href="#" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M7.5 14 12 9.5 16.5 14" />
+    </svg>
+  </a>
   <script>
     (function (button) {
       var outline = document.querySelector('.page-outline');
