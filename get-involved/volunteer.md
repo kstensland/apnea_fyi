@@ -2,6 +2,12 @@
 title: "Volunteer"
 permalink: "/get-involved/volunteer/"
 layout: page
+# An "On this page" list of the role sections, before the first heading.
+outline: true
+# Role headings in the page title's lettering (Raleway capitals), at their usual size.
+article_class: section-titles
+# Each role section opens and closes from its heading.
+collapsible: true
 photos_label: "Volunteer photos"
 # Photos in the carousel above the title (see _layouts/page.html), in order.
 # Each has a 1200 px copy for phones. `position` keeps the people in the crop.
@@ -48,11 +54,6 @@ photos:
     alt: "Volunteer in a straw hat and VOLUNTEER shirt in the water between two buoys"
 ---
 
-<!-- Placeholder page. Replace with the real content. -->
-Details on volunteering at ECAC events are coming soon.
-
-Questions? Email us at <a href="mailto:emeraldcityapneachallenge@gmail.com">emeraldcityapneachallenge@gmail.com</a>.
-
 ## Medic
 
 ## Announcer
@@ -90,9 +91,15 @@ You will need to be loud and clear, and aware of the time. Please review the sta
 
 ## Photographer
 
-## Check-in
+We are always in need of photographers to document the event and share the experience to the greater community. We try to have at least one underwater photographer per event. Please reach out with your portfolio, Instagram, or wherever we can find your work.
 
 ## Boat Captain
+
+Depth competitions are hosted in open water. We need two boats and boat captains for each competition: one to serve as the competition platform and one for the medics and emergencies.
+
+The competition platform boat would need to show up at the dive location a couple hours ahead of time to set up the dive lines and performance zone. The medic boat needs to work with our team to form an extraction route and be prepared to use it. On the first day of competition, both boats will need to be on site at least an hour before to practice an extraction.
+
+## Check-in
 
 ## Ferrier
 

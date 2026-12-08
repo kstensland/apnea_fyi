@@ -10,5 +10,62 @@ layout: default
   </div>
   {%- endif %}
   <header><h1><a href="{{ page.url | relative_url }}">{{ page.title }}</a></h1></header>
+  {%- if page.outline %}
+  <!-- `outline: true` (Volunteer): an "On this page" list of the page's
+       sections, placed just before the first <h2>. -->
+  {%- assign parts = content | split: '<h2' %}
+  {{ parts[0] }}
+  {% include page_outline.html html=content %}
+  {%- for part in parts offset: 1 %}
+  {%- if page.collapsible %}
+  {%- assign heading = part | split: '</h2>' | first %}
+  {%- assign body = part | remove_first: heading | remove_first: '</h2>' %}
+  <!-- `collapsible: true` (Volunteer): each section opens and closes from
+       its heading. Open by default. -->
+  <details class="page-section" open>
+    <summary><h2{{ heading }}</h2><span class="page-section-chevron" aria-hidden="true"></span></summary>
+    {{ body }}
+  </details>
+  {%- else %}<h2{{ part }}
+  {%- endif %}
+  {%- endfor %}
+  <!-- Back to top: fixed at the bottom right, shown once the outline has
+       scrolled out of view. -->
+  <a class="outline-button back-to-top" href="#" aria-label="Back to top">↑ Top</a>
+  <script>
+    (function (button) {
+      var outline = document.querySelector('.page-outline');
+      if (!outline || !('IntersectionObserver' in window)) return;
+      new IntersectionObserver(function (entries) {
+        var e = entries[0];
+        // Show only once the outline is above the screen, not below it.
+        button.classList.toggle('is-visible', !e.isIntersecting && e.boundingClientRect.top < 0);
+      }).observe(outline);
+      // A collapsed section opens when its outline link (or a link to it
+      // from elsewhere) is followed.
+      function openTarget() {
+        var target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        var section = target && target.closest('details');
+        if (section) section.open = true;
+      }
+      document.querySelectorAll('.page-outline a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          var t = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+          var section = t && t.closest('details');
+          if (section) section.open = true;
+        });
+      });
+      window.addEventListener('hashchange', openTarget);
+      openTarget();
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        history.replaceState(null, '', location.pathname + location.search);
+      });
+    })(document.currentScript.previousElementSibling);
+  </script>
+  {%- else %}
   {{ content }}
+  {%- endif %}
 </article>

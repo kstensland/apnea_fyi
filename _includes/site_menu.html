@@ -101,7 +101,8 @@
     }
 
     // Hover: a highlight block sweeps across the title, letter by letter.
-    function addSweep(link) {
+    // With `noHover`, only the returned function runs it.
+    function addSweep(link, noHover) {
       var letters = link.querySelectorAll(".site-menu-letter");
       var timers = [];
       function sweep() {
@@ -114,8 +115,10 @@
           timers.push(setTimeout(function () { s.classList.remove("is-lit"); }, i * 30 + 150));
         });
       }
-      link.addEventListener("mouseenter", sweep);
-      link.addEventListener("focus", sweep);
+      if (!noHover) {
+        link.addEventListener("mouseenter", sweep);
+        link.addEventListener("focus", sweep);
+      }
       return sweep;
     }
     menu.querySelectorAll(".site-menu-title").forEach(function (link) { addSweep(link); });
@@ -130,6 +133,24 @@
         splitLetters(title);
         var sweep = addSweep(title);
         setTimeout(sweep, 300);
+      });
+
+      // "On this page" outline (Volunteer): a section heading sweeps only
+      // when it's reached through its outline link or opened from its
+      // collapsed state, not on hover or load.
+      document.querySelectorAll(".page-outline a[href^='#']").forEach(function (a) {
+        var h2 = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+        if (!h2) return;
+        splitLetters(h2);
+        var sweep = addSweep(h2, true);
+        // After the jump, once the heading is on screen.
+        a.addEventListener("click", function () { setTimeout(sweep, 150); });
+        // `collapsible: true`: clicking a closed section's heading opens it
+        // and sweeps the heading (closing it doesn't).
+        var section = h2.closest("details");
+        if (section) section.querySelector("summary").addEventListener("click", function () {
+          setTimeout(function () { if (section.open) sweep(); }, 0);
+        });
       });
 
       // "Upcoming Events" and "Past Events" on the home events page only (not

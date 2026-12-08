@@ -1,0 +1,15 @@
+{%- comment -%}
+  "On this page" outline: a link to every <h2> in `html` (a page's rendered
+  content). Used by _layouts/page.html for pages with `outline: true`.
+{%- endcomment -%}
+{%- assign sections = include.html | split: '<h2 id="' -%}
+<nav class="page-outline" aria-label="On this page">
+  <p class="page-outline-label">On this page</p>
+  <ul>
+    {%- for section in sections offset: 1 %}
+    {%- assign id = section | split: '"' | first %}
+    {%- assign name = section | split: '>' | slice: 1 | first | split: '</h2' | first %}
+    <li><a href="#{{ id }}">{{ name }}</a></li>
+    {%- endfor %}
+  </ul>
+</nav>

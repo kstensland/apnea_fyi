@@ -221,3 +221,89 @@ a.title
 
   dd
     margin: 0
+
+// "On this page" outline (_includes/page_outline.html): the page's section
+// links in the menu's small-link lettering, in columns that wrap.
+.page-outline
+  margin: 1.5em 0 2em
+  padding: .9em 1.2em
+  border-radius: 4px
+  background: reduce(6)
+  box-shadow: 0 0 0 1px reduce(12) inset
+
+  ul
+    display: grid
+    // One column on phones, three on wide screens.
+    grid-template-columns: repeat(auto-fill, minmax(11em, 1fr))
+    gap: 0 1.5em
+    margin: 0
+    padding: 0
+    list-style: none
+
+  li
+    margin: 0
+
+  // Line up with the label; the hover brackets sit in the box's padding.
+  a
+    margin: 0
+
+.page-outline-label
+  margin: 0 0 .4em
+  font-family: "Raleway", "Helvetica Neue", Arial, sans-serif
+  font-size: .85em
+  letter-spacing: .12em
+  text-transform: uppercase
+  opacity: .7
+
+// `article_class: section-titles` (Volunteer): the page's ## headings use the
+// page title's lettering (Raleway capitals) at their usual size, without the
+// title's highlight sweep on hover. They sweep only when reached through the
+// "On this page" outline (see _includes/site_menu.html).
+.section-titles h2
+  font-family: "Raleway", "Helvetica Neue", Arial, sans-serif
+  font-weight: 400
+  letter-spacing: .03em
+  text-transform: uppercase
+  // Room above a heading reached through the outline, so it isn't flush
+  // with the top of the screen while it sweeps.
+  scroll-margin-top: 1em
+
+// `collapsible: true` (Volunteer): each section is a <details> opened and
+// closed from its heading, with a chevron that points down when open.
+.page-section > summary
+  display: flex
+  align-items: center
+  gap: .6em
+  cursor: pointer
+  list-style: none
+
+  &::-webkit-details-marker
+    display: none
+
+  h2
+    margin: 1em 0 .5em
+
+  &:focus-visible
+    outline: 2px solid $link-color
+    outline-offset: 4px
+
+.page-section-chevron
+  flex: none
+  width: .55em
+  height: .55em
+  margin-top: .3em
+  border-right: 2px solid currentColor
+  border-bottom: 2px solid currentColor
+  opacity: .6
+  transform: rotate(-45deg)
+  transition: transform .2s, opacity .2s
+
+.page-section > summary:hover .page-section-chevron
+  opacity: 1
+
+.page-section[open] > summary .page-section-chevron
+  transform: rotate(45deg)
+
+@media (prefers-reduced-motion: reduce)
+  .page-section-chevron
+    transition: none

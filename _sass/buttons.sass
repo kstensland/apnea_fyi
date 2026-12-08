@@ -32,3 +32,27 @@
   &:focus-visible
     outline: 2px solid $link-color
     outline-offset: 3px
+
+// Back to top (pages with `outline: true`, see _layouts/page.html): the
+// outlined button, fixed at the bottom right on a dark backing so it reads
+// over the text. Hidden until the "On this page" box scrolls away.
+.back-to-top
+  position: fixed
+  right: 1.25em
+  bottom: 1.25em
+  z-index: 5
+  background: rgba($dark, .85)
+  opacity: 0
+  visibility: hidden
+  transform: translateY(.5em)
+  transition: background .2s, color .2s, border-color .2s, opacity .25s, transform .25s, visibility 0s .25s
+
+  &.is-visible
+    opacity: 1
+    visibility: visible
+    transform: none
+    transition: background .2s, color .2s, border-color .2s, opacity .25s, transform .25s
+
+@media (prefers-reduced-motion: reduce)
+  .back-to-top
+    transform: none
