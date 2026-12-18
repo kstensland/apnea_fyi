@@ -265,7 +265,7 @@ The site is hosted on **GitHub Pages** at **emeraldcity.apnea.fyi** (custom doma
 - Pages' **source is "GitHub Actions"** (Settings → Pages → Build and deployment). The old built-in "pages build and deployment" job should no longer run. If it does (`gh run list` shows `pages-build-deployment`), check the Pages source setting.
 - The old built-in build used GitHub's Jekyll 3.10 and Ruby Sass, which could not compile `@use` or `color.*`. That is why the switch was needed.
 - Check deploys with `gh run list --limit 5`, and read failures with `gh run view <id> --log-failed`.
-- Action versions were flagged for Node.js 20 deprecation. Update `actions/*` versions when GitHub asks.
+- The `actions/*` steps were moved to their Node.js 24 versions in December 2026 (checkout v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5). Update them again when GitHub warns about a deprecated Node.js version.
 
 ## Known work and ideas
 
