@@ -184,7 +184,7 @@ Serve a built copy (`bundle exec jekyll build -d <scratch dir>`) with `python3 -
 | Bundler | 4.0.24 |
 | jekyll-sass-converter | 3.1.0 (Dart Sass via `sass-embedded`) |
 
-The Gemfile pins `gem "jekyll", "~> 4.4"` and the plugins `jekyll-feed` and `jekyll-sitemap`. `Gemfile.lock` is currently in `.gitignore`, so CI resolves gems fresh.
+The Gemfile pins `gem "jekyll", "~> 4.4"` and the plugins `jekyll-feed` and `jekyll-sitemap`. It also lists `bigdecimal`: Liquid 4 needs it, Ruby 3.4+ no longer includes it, and since `google-protobuf` 4.37 (December 2026) nothing else pulls it in, so CI failed with `cannot load such file -- bigdecimal`. `Gemfile.lock` is currently in `.gitignore`, so CI resolves gems fresh.
 
 ### Run locally
 
