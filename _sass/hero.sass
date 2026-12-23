@@ -28,6 +28,17 @@
   .hero img
     height: 34em
 
+// The steps above follow the window's width only, so on a laptop the photo
+// filled most of the screen and pushed the Register button to the bottom edge.
+// It is also capped by the window's height: on the home page it leaves room
+// for the button and space around it, and on the Safety, Judge and Volunteer
+// pages it leaves the page title in view below.
+.hero img
+  max-height: 58svh
+
+.page-carousel img
+  max-height: 52svh
+
 .hero-media
   position: relative
 
@@ -41,7 +52,8 @@
   align-items: center
   justify-content: center
   padding: 1em 1.5em
-  background: rgba($dark, .45)
+  // Lighter than before: the heading has its own dark panel now.
+  background: rgba($dark, .25)
   text-align: center
 
 // Hero carousel: slides sit side by side in a sideways-scrolling track
@@ -200,13 +212,30 @@
   max-width: 16em
   margin: 0
   color: $light
-  font-family: "Raleway", "Helvetica Neue", Arial, sans-serif
+  font-family: $title-family
   font-size: 1.35em
-  font-weight: 300
+  font-weight: 400
   line-height: 1.3
   text-align: center
   text-wrap: balance
   text-shadow: 0 1px .4em rgba($dark, .6)
+
+// A soft shadow behind the heading instead of a box: an oval that is darkest
+// under the words and fades out to nothing, so there are no visible edges.
+// It is drawn from the heading's own box (inset below), so it follows the
+// text's size and place on every slide and screen.
+.hero-overlay .hero-heading
+  position: relative
+  isolation: isolate
+
+  &::before
+    content: ""
+    position: absolute
+    inset: -55% -22%
+    z-index: -1
+    // Deep emerald rather than black, to match the page.
+    background: radial-gradient(closest-side, rgba(3, 24, 13, .62), rgba(3, 24, 13, .38) 55%, rgba(3, 24, 13, 0))
+    pointer-events: none
 
 @media (min-width: 40em)
   .hero-overlay .hero-heading
@@ -292,11 +321,11 @@ html:has(.home-pages) body > header
   .home-page-inner
     padding: 2em calc(40% - 17em)
 
-// The home about page's "About" heading: the menu titles' lettering (Raleway
+// The home about page's "About" heading: the menu titles' lettering (Montserrat
 // capitals) at the usual heading size, like "Upcoming Events" and "Past Events"
 // on the home events page. No highlight sweep, on purpose.
 #about .home-page-inner > h2
-  font-family: "Raleway", "Helvetica Neue", Arial, sans-serif
+  font-family: $title-family
   font-weight: 400
   letter-spacing: .03em
   text-transform: uppercase

@@ -6,7 +6,7 @@
 {% include seo.html %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap">
 <meta name="author" content="{{ page.author | default: site.title | escape }}">
 <meta name="generator" content="Jekyll v{{ jekyll.version }}">
 {%- comment -%} ?v= changes with every build, so browsers fetch the new stylesheet
@@ -42,6 +42,7 @@
     <span class="header_title">Emerald City Apnea Challenge</span>
     
   </a>
+  {% include header_nav.html %}
   {% include site_menu.html %}
 </header>
 

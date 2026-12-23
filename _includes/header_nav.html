@@ -1,0 +1,25 @@
+{%- comment -%}
+  Links across the header on wide screens (60em and up), so visitors can reach
+  a page in one click. Items come from _data/menu.yml, the same list as the
+  full-screen Menu. An item with `items` opens a small dropdown of them on
+  hover or keyboard focus. On narrower screens this is hidden and the MENU
+  button (site_menu.html) is used instead. Styles: "Header links" in
+  _sass/menu.sass.
+{%- endcomment -%}
+<nav class="header-nav" aria-label="Main">
+  <ul class="header-nav-list">
+    {%- for item in site.data.menu %}
+    {%- assign item_url = item.url | relative_url %}
+    <li class="header-nav-item{% if item.items %} has-sub{% endif %}">
+      <a class="header-nav-link" href="{{ item_url }}"{% if page.url contains item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {%- if item.items %}
+      <ul class="header-nav-sub">
+        {%- for sub in item.items %}
+        <li><a href="{{ sub.url | relative_url }}"{% if page.url == sub.url %} aria-current="page"{% endif %}>{{ sub.title }}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</nav>
