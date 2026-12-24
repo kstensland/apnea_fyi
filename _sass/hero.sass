@@ -28,6 +28,17 @@
   .hero img
     height: 34em
 
+// The steps above follow the window's width only, so on a laptop the photo
+// filled most of the screen and pushed the Register button to the bottom edge.
+// It is also capped by the window's height: on the home page it leaves room
+// for the button and space around it, and on the Safety, Judge and Volunteer
+// pages it leaves the page title in view below.
+.hero img
+  max-height: 58svh
+
+.page-carousel img
+  max-height: 52svh
+
 .hero-media
   position: relative
 
@@ -41,43 +52,59 @@
   align-items: center
   justify-content: center
   padding: 1em 1.5em
-  background: rgba($dark, .45)
+  // Lighter than before: the heading has its own dark panel now.
+  background: rgba($dark, .25)
   text-align: center
 
-// Hero carousel: slides sit side by side in a sideways-scrolling track
-// that snaps to one slide at a time.
+// Hero carousel: the slides are stacked in one spot and crossfade. The
+// current slide (.is-current, set by the script in photo_carousel.html) fades
+// in while the previous one fades out, and its photo zooms in very slowly
+// while it shows. Swipes and arrows change slides the same way.
 .hero-track
   position: relative
-  display: flex
-  overflow-x: auto
-  overflow-y: hidden
-  scroll-snap-type: x mandatory
-  scroll-behavior: smooth
-  overscroll-behavior-x: contain
-  scrollbar-width: none
-
-  &::-webkit-scrollbar
-    display: none
+  display: grid
+  overflow: hidden
 
   &:focus-visible
     outline: 2px solid $link-color
     outline-offset: -2px
 
-@media (prefers-reduced-motion: reduce)
-  .hero-track
-    scroll-behavior: auto
-
 .hero-slide
   position: relative
-  flex: 0 0 100%
+  grid-area: 1 / 1
   margin: 0
+  opacity: 0
+  visibility: hidden
+  // Fade out, then hide (so hidden slides can't be clicked or focused).
+  transition: opacity 1.4s ease, visibility 0s 1.4s
+
+  &.is-current
+    z-index: 1
+    opacity: 1
+    visibility: visible
+    transition: opacity 1.4s ease, visibility 0s
 
 // No margin around the photo (images get a small one site-wide), or a strip
 // of background shows above and below it, darkened by the text overlay.
 .hero-slide img
   margin: 0
-  scroll-snap-align: start
-  scroll-snap-stop: always
+  transform: scale(1)
+  // Back to normal size once the slide has faded out.
+  transition: transform 0s 1.4s
+
+// The slow zoom: about 4% over the time a slide shows (a bit longer than
+// --hero-interval, so it never stops before the next fade).
+.hero-slide.is-current img
+  transform: scale(1.04)
+  transition: transform calc(var(--hero-interval) + 1.5s) ease-out
+
+@media (prefers-reduced-motion: reduce)
+  .hero-slide, .hero-slide.is-current
+    transition: none
+
+  .hero-slide img, .hero-slide.is-current img
+    transform: none
+    transition: none
 
 .hero-arrow
   position: absolute
@@ -200,13 +227,30 @@
   max-width: 16em
   margin: 0
   color: $light
-  font-family: "Raleway", "Helvetica Neue", Arial, sans-serif
+  font-family: $title-family
   font-size: 1.35em
-  font-weight: 300
+  font-weight: 400
   line-height: 1.3
   text-align: center
   text-wrap: balance
   text-shadow: 0 1px .4em rgba($dark, .6)
+
+// A soft shadow behind the heading instead of a box: an oval that is darkest
+// under the words and fades out to nothing, so there are no visible edges.
+// It is drawn from the heading's own box (inset below), so it follows the
+// text's size and place on every slide and screen.
+.hero-overlay .hero-heading
+  position: relative
+  isolation: isolate
+
+  &::before
+    content: ""
+    position: absolute
+    inset: -55% -22%
+    z-index: -1
+    // Deep emerald rather than black, to match the page.
+    background: radial-gradient(closest-side, rgba(3, 24, 13, .62), rgba(3, 24, 13, .38) 55%, rgba(3, 24, 13, 0))
+    pointer-events: none
 
 @media (min-width: 40em)
   .hero-overlay .hero-heading
@@ -215,10 +259,6 @@
 @media (min-width: 60em)
   .hero-overlay .hero-heading
     font-size: 2.4em
-
-.hero-action
-  margin: 1.25em 0 0
-  text-align: center
 
 // The same carousel on a regular page (Safety), above the page title.
 // It reaches the window edges and sits right under the header, breaking
@@ -281,8 +321,161 @@ html:has(.home-pages) body > header
 .home-page + .home-page
   border-top: 1px solid rgba($light, .08)
 
-.home-page-hero .hero
-  margin: auto 0
+// Home page first screen: photos on the left, the heading and registration
+// cards on the right. On phones they stack, photo first.
+.home-hero
+  display: grid
+  gap: 1.5em
+  align-items: center
+  // Room on the right for the page dots (.home-dots).
+  width: min(100% - 4em, 78em)
+  margin-inline: auto
+  padding: 1.5em 0
+
+// Desktop: the photo starts at the window's left edge and runs under the
+// right column, fading into the background on its right side, so the heading
+// and registration cards sit over the faded part.
+@media (min-width: 60em)
+  .home-hero
+    grid-template-columns: minmax(0, 1fr) min(34em, 42%)
+    gap: 0
+    width: 100%
+    // Room on the right for the page dots (.home-dots).
+    padding-right: 3.5em
+    box-sizing: border-box
+
+  .home-hero-photos
+    grid-row: 1
+    grid-column: 1 / -1
+    justify-self: start
+    // As wide as possible while its height (width / 1.68) still fits the
+    // screen under the header.
+    width: min(66vw, calc((100svh - var(--header-height, 5rem) - 2.5em) * 1.68))
+
+    .hero-carousel
+      border-radius: 0
+      box-shadow: none
+      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 52%, rgba(0, 0, 0, .55) 72%, transparent 97%)
+      mask-image: linear-gradient(to right, #000 0%, #000 52%, rgba(0, 0, 0, .55) 72%, transparent 97%)
+
+    // Both arrows at the bottom left, clear of the faded side.
+    .hero-arrow
+      top: auto
+      bottom: .9em
+      transform: none
+
+    .hero-prev
+      left: 1em
+
+    .hero-next
+      left: 4.4em
+      right: auto
+
+    // The progress lines in the middle of the solid part of the photo.
+    .hero-dots
+      left: 34%
+
+  .home-hero-side
+    grid-row: 1
+    grid-column: 2
+    z-index: 1
+    padding-left: 1em
+    // Keeps the heading readable over the faded photo. The cards have their
+    // own background, so not on them (it blurred the dark Register text).
+    text-shadow: 0 1px .6em rgba($deep, .6)
+
+    .register-card
+      text-shadow: none
+
+// The photos keep one shape (about 16:9.5), wide enough that the group
+// photo's heads and the edges of the 4:3 photos stay in view.
+.home-hero-photos
+  min-width: 0
+
+  .hero-carousel
+    border-radius: 2px
+    overflow: hidden
+    box-shadow: 0 1em 3em rgba(0, 0, 0, .35)
+
+  .hero-slide img
+    display: block
+    width: 100%
+    height: auto
+    aspect-ratio: 1.68
+    object-fit: cover
+
+  // The arrows sit inside the photo; no page dots to clear here.
+  .hero-next
+    right: .5em
+
+.home-hero-side
+  min-width: 0
+
+.home-hero-eyebrow
+  margin: 0 0 .6em
+  color: $emerald-light
+  font-size: .75em
+  font-weight: 700
+  letter-spacing: .16em
+  text-align: left
+  text-transform: uppercase
+
+.home-hero-title
+  margin: 0
+  font-family: $title-family
+  font-size: clamp(1.5rem, 1rem + 1.5vw, 2.4rem)
+  font-weight: 400
+  line-height: 1.2
+  text-wrap: balance
+
+.home-hero-lead
+  margin: .7em 0 1.2em
+  color: rgba($light, .8)
+  text-align: left
+
+// The registration cards, one per row in this column.
+.home-hero-side .register-cards
+  width: 100%
+  margin: 0
+
+// Short laptop screens: a little less space between things, so the whole
+// column fits without scrolling.
+@media (min-width: 60em) and (max-height: 760px)
+  .home-hero
+    padding: .75em 0
+
+  .home-hero-eyebrow
+    margin-bottom: .4em
+
+  .home-hero-lead
+    margin: .5em 0 .9em
+
+  .home-hero-links
+    margin-top: .8em
+
+.home-hero-links
+  display: flex
+  flex-wrap: wrap
+  gap: .5em 1.75em
+  margin: 1.1em 0 0
+  font-size: .75em
+  font-weight: $heading-weight
+  letter-spacing: .14em
+  text-align: left
+  text-transform: uppercase
+
+  a
+    color: rgba($light, .8)
+    text-decoration: none
+
+    &::after
+      content: " \2192"
+      color: $emerald-light
+
+    &:hover, &:focus-visible
+      color: $light
+      text-decoration: underline
+      text-underline-offset: .3em
 
 // Extra room on the right so text never runs under the carousel dots.
 .home-page-inner
@@ -292,11 +485,11 @@ html:has(.home-pages) body > header
   .home-page-inner
     padding: 2em calc(40% - 17em)
 
-// The home about page's "About" heading: the menu titles' lettering (Raleway
+// The home about page's "About" heading: the menu titles' lettering (Montserrat
 // capitals) at the usual heading size, like "Upcoming Events" and "Past Events"
 // on the home events page. No highlight sweep, on purpose.
 #about .home-page-inner > h2
-  font-family: "Raleway", "Helvetica Neue", Arial, sans-serif
+  font-family: $title-family
   font-weight: 400
   letter-spacing: .03em
   text-transform: uppercase

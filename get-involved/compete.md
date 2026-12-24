@@ -4,8 +4,10 @@ permalink: "/get-involved/compete/"
 layout: page
 ---
 
-If you're looking for details about a specific competition, see the [upcoming events](/#events) page.
-{: .page-note}
+## Upcoming Competitions
+
+<!-- The next three upcoming events with their Register buttons, from _events/ (same cards as the home page). -->
+{% include register_cards.html limit=3 %}
 
 ## AIDA National Membership
 

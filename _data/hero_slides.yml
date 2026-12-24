@@ -1,10 +1,12 @@
-# Slides in the home page hero carousel, in order.
-# The first slide's text is the page's <h1>; keep it the main heading.
+# Photos in the home page carousel (left of the heading and registration
+# cards), in order. They show without text on top; the heading, the line
+# under it and the volunteer link are in _includes/home.html.
 # To change a photo: add the new photo to assets/images/
 # (about 2400 px wide, plus a 1200 px copy for srcset), then set image,
 # srcset, width, height and alt. Describe the photo in alt.
-# Optional position (CSS object-position, e.g. "50% 35%") moves the crop
-# when faces get cut off on wide screens; the default is centered.
+# The photos are shown about 16:9.5 (cropped to fill). Optional position
+# (CSS object-position, e.g. "50% 35%") moves the crop when faces get cut
+# off; the default is centered.
 - image: /assets/images/home_page_hero_2400.jpg
   srcset:
     - { image: /assets/images/home_page_hero_1200.jpg, width: 1200 }
@@ -12,7 +14,6 @@
   width: 2400
   height: 1807
   alt: "Freediver resting on a buoy in Puget Sound with the Seattle skyline and Space Needle behind"
-  text: "Community-Hosted Freediving Competitions in Seattle and the PNW"
 
 - image: /assets/images/hero_boat_2000.jpg
   srcset:
@@ -22,7 +23,6 @@
   height: 1506
   position: "50% 35%"
   alt: "Two smiling freedivers in wetsuits sitting on the side of a boat, with a volunteer and competition judges behind them"
-  text: "Friendly environment that welcomes new and experienced freediving athletes."
 
 - image: /assets/images/nov_2026_pool_crew.jpg
   srcset:
@@ -31,4 +31,3 @@
   width: 2000
   height: 1125
   alt: "Athletes and volunteers in Emerald City Apnea Challenge shirts posing together on the pool deck at the Snohomish Aquatic Center"
-  text: "Don't want to compete? Come be a volunteer!"
