@@ -365,7 +365,9 @@ html.menu-open
 
 @media (min-width: 60em)
   .header-nav
-    display: block
+    display: flex
+    align-items: center
+    gap: 1.25em
 
   body > header .menu-toggle
     display: none
@@ -457,6 +459,58 @@ html.menu-open
   transform: none
   transition: opacity .15s, transform .15s
 
+// Register for the next event, at the end of the header links: one filled
+// button like .register-button, "REGISTER | FEB 7", with the date after a
+// thin divider inside the button.
+.header-nav a.header-register
+  display: flex
+  align-items: center
+  gap: .8em
+  margin-left: .5em
+  padding: .7em 1.2em
+  border-radius: 2px
+  background: $emerald-light
+  color: $deep
+  font-size: .75em
+  font-weight: 700
+  letter-spacing: .16em
+  box-shadow: 0 0 1.2em rgba($emerald-light, .25)
+  transition: background-color .2s, transform .2s
+
+  &:hover, &:focus-visible
+    background: $emerald-pale
+    color: $deep
+    transform: translateY(-1px)
+
+.header-register-date
+  padding-left: .8em
+  border-left: 1px solid rgba($deep, .3)
+  font-weight: 600
+
+// Between 60em and 72em there isn't room for the date too, and the links
+// sit closer together so the site title stays on two lines at most.
+@media (min-width: 60em) and (max-width: 72em)
+  .header-register-date
+    display: none
+
+  .header-nav
+    gap: .75em
+
+  .header-nav-list
+    gap: 0
+
+  .header-nav-link
+    padding-inline: .6em
+
+  .header-nav a
+    letter-spacing: .14em
+
+  .header-nav a.header-register
+    margin-left: 0
+
 @media (prefers-reduced-motion: reduce)
   .header-nav-sub
     transform: none
+
+  .header-nav a.header-register
+    transition: none

@@ -2,6 +2,10 @@
 title: "Other Events"
 permalink: "/events/other/"
 layout: page
+# Not linked from the menu for now (no other events yet); still reachable at
+# its URL. Kept out of search results until it has real content.
+noindex: true
+sitemap: false
 ---
 
 <!-- Placeholder page. Replace with the real content. -->

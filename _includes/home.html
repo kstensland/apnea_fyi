@@ -3,11 +3,21 @@
      The header links jump to the pages by id. -->
 <div class="home-pages">
   <section id="home" class="home-page home-page-hero" aria-label="Home">
-    <div class="hero">
-      <!-- Hero carousel: slides come from _data/hero_slides.yml. -->
-      {% include photo_carousel.html slides=site.data.hero_slides label="Highlights" h1=true %}
-      <div class="hero-action">
-        <a class="hero-cta outline-button" href="{{ '/#events' | relative_url }}">Register for an upcoming event</a>
+    <!-- Photos on the left, the heading and registration on the right
+         (stacked on phones). -->
+    <div class="home-hero">
+      <div class="home-hero-photos">
+        {% include photo_carousel.html slides=site.data.hero_slides label="Highlights" %}
+      </div>
+      <div class="home-hero-side">
+        <p class="home-hero-eyebrow">AIDA freediving competitions</p>
+        <h1 class="home-hero-title">Community-Hosted Freediving Competitions in Seattle and the PNW</h1>
+        <p class="home-hero-lead">A friendly environment that welcomes new and experienced freediving athletes.</p>
+        {% include register_cards.html limit=3 %}
+        <p class="home-hero-links">
+          <a href="{{ '/events/' | relative_url }}">All events</a>
+          <a href="{{ '/get-involved/volunteer/' | relative_url }}">Don't want to compete? Volunteer</a>
+        </p>
       </div>
     </div>
   </section>

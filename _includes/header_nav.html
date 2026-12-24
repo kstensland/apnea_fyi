@@ -5,7 +5,27 @@
   hover or keyboard focus. On narrower screens this is hidden and the MENU
   button (site_menu.html) is used instead. Styles: "Header links" in
   _sass/menu.sass.
+  The Register button at the end goes to the sign-up of the next event that
+  is still open for registration, with its date. Registration is open through
+  the event's `registration_deadline` (optional front matter), or through its
+  `event_date` when there's no deadline. The build picks the first one, and a
+  small script re-picks it by the visitor's date, so the button moves on to
+  the next event without a rebuild. It's hidden when nothing is open.
 {%- endcomment -%}
+{%- assign build_today = site.time | date: "%Y-%m-%d" -%}
+{%- assign reg_events = site.events | where_exp: "e", "e.registration_url" | sort: "event_date" -%}
+{%- assign next_event = nil -%}
+{%- capture reg_json -%}[
+  {%- assign first = true -%}
+  {%- for e in reg_events -%}
+    {%- assign closes = e.registration_deadline | default: e.event_date | date: "%Y-%m-%d" -%}
+    {%- if closes >= build_today -%}
+      {%- unless next_event %}{% assign next_event = e %}{% endunless -%}
+      {%- unless first %},{% endunless %}{% assign first = false -%}
+      {"url": {{ e.registration_url | jsonify }}, "title": {{ e.title | jsonify }}, "date": {{ e.event_date | date: "%b %-d" | jsonify }}, "closes": "{{ closes }}"}
+    {%- endif -%}
+  {%- endfor -%}
+]{%- endcapture -%}
 <nav class="header-nav" aria-label="Main">
   <ul class="header-nav-list">
     {%- for item in site.data.menu %}
@@ -22,4 +42,24 @@
     </li>
     {%- endfor %}
   </ul>
+  {%- if next_event %}
+  <a class="header-register" href="{{ next_event.registration_url }}" aria-label="Register for the {{ next_event.title | escape }}" data-events="{{ reg_json | strip_newlines | escape }}">
+    <span class="header-register-label">Register</span>
+    <span class="header-register-date">{{ next_event.event_date | date: "%b %-d" }}</span>
+  </a>
+  <script>
+    (function () {
+      var link = document.querySelector(".header-register");
+      if (!link) return;
+      var d = new Date();
+      var today = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+      var events = JSON.parse(link.getAttribute("data-events") || "[]");
+      var next = events.filter(function (e) { return e.closes >= today; })[0];
+      if (!next) { link.hidden = true; return; }
+      link.href = next.url;
+      link.setAttribute("aria-label", "Register for the " + next.title);
+      link.querySelector(".header-register-date").textContent = next.date;
+    })();
+  </script>
+  {%- endif %}
 </nav>

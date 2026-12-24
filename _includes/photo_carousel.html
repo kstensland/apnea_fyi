@@ -1,5 +1,6 @@
-<!-- Photo carousel: slides scroll sideways (swipe, trackpad, arrows or dots)
-     and advance on their own until the visitor uses the controls.
+<!-- Photo carousel: the photos are stacked and crossfade from one to the next
+     (arrows, dots, arrow keys or a swipe), with a slow zoom on the photo being
+     shown. They advance on their own until the visitor uses the controls.
      Used by the home page hero and the Safety page.
      Parameters:
        slides  list of {image, srcset, width, height, alt, position, text}
@@ -12,7 +13,7 @@
 <div class="hero-media hero-carousel" aria-roledescription="carousel" aria-label="{{ include.label | escape }}">
   <div class="hero-track" tabindex="0">
     {%- for slide in slides %}
-    <div class="hero-slide" id="{{ slide_id }}-{{ forloop.index }}" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ slides.size }}">
+    <div class="hero-slide{% if forloop.first %} is-current{% endif %}" id="{{ slide_id }}-{{ forloop.index }}" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ slides.size }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
       <img src="{{ slide.image | relative_url }}"
            {%- if slide.srcset %}
            srcset="{% for s in slide.srcset %}{{ s.image | relative_url }} {{ s.width }}w{% unless forloop.last %}, {% endunless %}{% endfor %}"
@@ -53,16 +54,21 @@
     if (slides.length < 2) return;
     var current = 0;
 
+    // Show one slide: it fades in while the previous one fades out (hero.sass).
     function goTo(index) {
-      var i = (index + slides.length) % slides.length;
-      setCurrent(i);
-      track.scrollTo({ left: slides[i].offsetLeft, behavior: "smooth" });
+      setCurrent((index + slides.length) % slides.length);
     }
 
     var onSlideChange = function () {};
     function setCurrent(index) {
       var changed = index !== current;
       current = index;
+      slides.forEach(function (slide, i) {
+        slide.classList.toggle("is-current", i === current);
+        // Screen readers only hear the slide that's showing.
+        if (i === current) slide.removeAttribute("aria-hidden");
+        else slide.setAttribute("aria-hidden", "true");
+      });
       dots.forEach(function (dot, i) {
         dot.classList.toggle("active", i === current);
         if (i === current) dot.setAttribute("aria-current", "true");
@@ -70,17 +76,7 @@
       });
       if (changed) onSlideChange();
     }
-
-    // After a swipe or trackpad scroll, work out which slide is showing.
-    function updateDots() {
-      setCurrent(Math.round(track.scrollLeft / track.clientWidth));
-    }
-    var scrollTimer;
-    track.addEventListener("scroll", function () {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(updateDots, 80);
-    }, { passive: true });
-    updateDots();
+    setCurrent(0);
 
     // Auto-advance. The current slide's line fills over --hero-interval
     // (7s, in hero.sass); when the fill finishes, move to the next slide.
@@ -131,10 +127,30 @@
       visible = entries[0].isIntersecting;
       updatePaused();
     }, { threshold: 0.5 }).observe(carousel);
-    track.addEventListener("touchstart", stop, { passive: true });
-    track.addEventListener("wheel", function (e) {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) stop();
+    // A sideways swipe on a touch screen, or a sideways trackpad gesture,
+    // moves one slide. Either one stops the auto-advance.
+    var touchX = null, touchY = null;
+    track.addEventListener("touchstart", function (e) {
+      touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
     }, { passive: true });
+    track.addEventListener("touchend", function (e) {
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+      touchX = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { stop(); goTo(current + (dx < 0 ? 1 : -1)); }
+    }, { passive: true });
+    var wheelSum = 0, wheelLock = false;
+    track.addEventListener("wheel", function (e) {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (wheelLock) return;
+      wheelSum += e.deltaX;
+      if (Math.abs(wheelSum) > 60) {
+        stop(); goTo(current + (wheelSum > 0 ? 1 : -1));
+        wheelSum = 0; wheelLock = true;
+        setTimeout(function () { wheelLock = false; }, 900);
+      }
+    }, { passive: false });
 
     carousel.querySelector(".hero-prev").addEventListener("click", function () { stop(); goTo(current - 1); });
     carousel.querySelector(".hero-next").addEventListener("click", function () { stop(); goTo(current + 1); });
