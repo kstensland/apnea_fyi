@@ -1,3 +1,5 @@
+@use "index" as *
+
 // Social media links in the footer (see _includes/social-links.html)
 // Icons are neutral by default and switch to each brand's color on hover/focus.
 
@@ -39,7 +41,28 @@
 
 // The footer holds only the icon row, centered on the page.
 body > footer
+  --skyline-width: min(30em, 86vw)
   justify-content: center
+  position: relative
+  // Room above the footer for the skyline, so it never covers page content.
+  // 4.03 is the skyline image's width / height.
+  margin-top: calc(var(--skyline-width) / 4.03 + 1em)
+
+// The Seattle skyline from the ECAC social posts, a faint emerald silhouette
+// standing on the footer's top border. The PNG is used as a mask, so its color
+// comes from background-color here.
+body > footer::before
+  content: ""
+  position: absolute
+  bottom: 100%
+  left: 50%
+  width: var(--skyline-width)
+  aspect-ratio: 4.03
+  transform: translateX(-50%)
+  background-color: rgba($emerald-light, .14)
+  mask: url("/assets/images/skyline.png") center bottom / contain no-repeat
+  -webkit-mask: url("/assets/images/skyline.png") center bottom / contain no-repeat
+  pointer-events: none
 
 // Social links and the email link share one row in the footer.
 .footer-links

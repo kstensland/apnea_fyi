@@ -11,8 +11,10 @@ sitemap: false
 Draft for review. This page isn't linked from the site yet. [All drafts](/drafts/)
 {: .page-note}
 
-If you're looking for details about a specific competition, see the [upcoming events](/#events) page.
-{: .page-note}
+## Upcoming Competitions
+
+<!-- The next three upcoming events with their Register buttons, from _events/ (same cards as the home page). -->
+{% include register_cards.html limit=3 %}
 
 Emerald City Apnea Challenge competitions are official AIDA competitions. First-time competitors are very welcome. This page lists everything you need to do before a competition. Start early: some steps take a few weeks.
 

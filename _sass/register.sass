@@ -1,0 +1,197 @@
+@use "index" as *
+
+// Registration: the filled emerald Register button, the home page's
+// registration cards (_includes/register_cards.html) and the registration
+// panel at the top of event pages (_layouts/event.html).
+
+// The filled Register button: the most visible button on the site, in MENU's
+// spaced capitals. Brightens on hover.
+.register-button
+  display: inline-block
+  padding: .85em 1.5em
+  border-radius: 2px
+  background: $emerald-light
+  color: $deep
+  font-size: .8em
+  font-weight: 700
+  letter-spacing: .16em
+  line-height: 1
+  text-align: center
+  text-transform: uppercase
+  text-decoration: none
+  white-space: nowrap
+  box-shadow: 0 .3em 1.2em rgba($emerald-light, .18)
+  transition: background .2s, box-shadow .2s, transform .2s
+
+  &:hover, &:focus-visible
+    background: $emerald-pale
+    color: $deep
+    text-decoration: none
+    box-shadow: 0 .4em 1.6em rgba($emerald-light, .3)
+    transform: translateY(-1px)
+
+  &:active
+    transform: none
+
+  &:focus-visible
+    outline: 2px solid $light
+    outline-offset: 3px
+
+// A quiet text link next to the Register button.
+.register-details
+  color: rgba($light, .8)
+  font-size: .75em
+  font-weight: $heading-weight
+  letter-spacing: .16em
+  text-transform: uppercase
+  text-decoration: none
+  white-space: nowrap
+
+  &:hover, &:focus-visible
+    color: $light
+    text-decoration: underline
+    text-underline-offset: .3em
+
+// ---------- Home page: registration cards under the hero photo ----------
+
+// One card per row, in a column about as wide as the home page's right side,
+// so the cards look the same on every page that uses them.
+.register-cards
+  display: grid
+  grid-template-columns: 1fr
+  gap: .6em
+  width: min(100% - 2em, 36em)
+  margin: 1.25em auto 0
+
+.register-card
+  display: grid
+  grid-template-columns: auto 1fr
+  // The name and place on top, the buttons on their own row below, so the
+  // name gets the card's full width.
+  grid-template-areas: "date info" "date actions"
+  gap: .7em 1.1em
+  align-items: center
+  padding: .75em 1em
+  border: 1px solid rgba($light, .12)
+  border-left: 3px solid $emerald-light
+  border-radius: 2px
+  background: rgba($deep, .55)
+  -webkit-backdrop-filter: blur(4px)
+  backdrop-filter: blur(4px)
+  transition: border-color .2s, background .2s
+
+  &:hover
+    border-color: rgba($emerald-light, .45)
+    border-left-color: $emerald-light
+    background: rgba($deep, .7)
+
+// The date block, like a tear-off calendar page.
+.register-date
+  grid-area: date
+  display: flex
+  flex-direction: column
+  align-items: center
+  // Fixed width, so the names line up across cards ("7" and "22–23").
+  box-sizing: border-box
+  width: 5.4em
+  padding-right: 1em
+  border-right: 1px solid rgba($light, .12)
+  line-height: 1.05
+  text-align: center
+
+.register-month
+  color: $emerald-light
+  font-size: .72em
+  font-weight: 700
+  letter-spacing: .16em
+  text-transform: uppercase
+
+.register-day
+  font-size: 1.6em
+  font-weight: 600
+  white-space: nowrap
+
+.register-year
+  color: rgba($light, .55)
+  font-size: .68em
+  letter-spacing: .1em
+
+.register-info
+  grid-area: info
+  min-width: 0
+
+.register-title,
+.event-list h2.register-title
+  margin: 0
+  font-family: $font-family
+  font-size: 1em
+  font-weight: 600
+  letter-spacing: normal
+  line-height: 1.3
+  text-transform: none
+
+  a
+    color: $light
+    text-decoration: none
+
+    &:hover, &:focus-visible
+      text-decoration: underline
+      text-underline-offset: .2em
+
+.register-place
+  margin: .2em 0 0
+  color: rgba($light, .7)
+  font-size: .8em
+  text-align: left
+
+.register-actions
+  grid-area: actions
+  display: flex
+  align-items: center
+  gap: 1em
+
+// ---------- Event pages: registration panel under the title ----------
+
+.event-register
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  justify-content: space-between
+  gap: 1em 2em
+  margin: 1.5em 0 2em
+  padding: 1.1em 1.3em
+  border: 1px solid rgba($light, .12)
+  border-left: 3px solid $emerald-light
+  border-radius: 2px
+  background: rgba($deep, .45)
+
+  // The date and place, in place of the old Date / Location list.
+  .event-details
+    margin: 0
+
+  .register-button
+    font-size: .9em
+    padding: 1em 2em
+
+// Inside a page's text (the Compete page): line up with the paragraphs.
+article .register-cards
+  width: min(100%, 36em)
+  margin: 1.25em 0 2.5em
+
+// "Register by Jan 24" under the venue, when an event has a deadline.
+.register-deadline
+  margin: .25em 0 0
+  color: $emerald-light
+  font-size: .72em
+  font-weight: 600
+  letter-spacing: .12em
+  text-align: left
+  text-transform: uppercase
+
+// Shown in place of the Register button after registration closes.
+.register-closed
+  color: rgba($light, .55)
+  font-size: .75em
+  font-weight: 600
+  letter-spacing: .14em
+  text-transform: uppercase

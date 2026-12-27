@@ -1,0 +1,73 @@
+{%- comment -%}
+  Registration cards for the upcoming events (_events/), soonest first: a
+  date block, the event's name and place, a filled Register button that goes
+  straight to its registration form, and a Details link to its page. An event
+  without `registration_url` gets only the Details link.
+  Used on the home page (right of the photos), the Compete page and the
+  Competitions page (through event_lists.html). Styles: register.sass.
+  Optional `limit`: show only the next N events.
+  An event's optional `registration_deadline` shows as "Register by <date>".
+  A small script checks the visitor's date: after the deadline (or after the
+  event day, without one) the Register button becomes "Registration closed",
+  and once the event is over its card is hidden (and the next one shown, up
+  to `limit`), so the cards stay right between rebuilds.
+{%- endcomment -%}
+{%- assign build_today = site.time | date: "%Y-%m-%d" -%}
+{%- assign all_events = site.events | sort: "event_date" -%}
+{%- assign upcoming = "" | split: "" -%}
+{%- for e in all_events -%}
+  {%- assign ends = e.event_end_date | default: e.event_date | date: "%Y-%m-%d" -%}
+  {%- if ends >= build_today %}{% assign upcoming = upcoming | push: e %}{% endif -%}
+{%- endfor -%}
+{%- assign limit = include.limit | default: upcoming.size -%}
+{%- if upcoming.size > 0 %}
+<section class="register-cards" aria-label="Upcoming events" data-limit="{{ limit }}">
+  {%- for event in upcoming %}
+  {%- assign closes = event.registration_deadline | default: event.event_date | date: "%Y-%m-%d" %}
+  <article class="register-card" data-closes="{{ closes }}" data-ends="{{ event.event_end_date | default: event.event_date | date: '%Y-%m-%d' }}"{% if forloop.index > limit %} hidden{% endif %}>
+    <time class="register-date" datetime="{{ event.event_date | date_to_xmlschema }}">
+      <span class="register-month">{{ event.event_date | date: "%b" }}</span>
+      <span class="register-day">{{ event.event_date | date: "%-d" }}{% if event.event_end_date %}&ndash;{{ event.event_end_date | date: "%-d" }}{% endif %}</span>
+      <span class="register-year">{{ event.event_date | date: "%Y" }}</span>
+    </time>
+    <div class="register-info">
+      <h2 class="register-title"><a href="{{ event.url | relative_url }}">{{ event.title | escape }}</a></h2>
+      {%- if event.location %}
+      <p class="register-place">{{ event.location | escape }}</p>
+      {%- endif %}
+      {%- if event.registration_deadline and event.registration_url %}
+      <p class="register-deadline">Register by {{ event.registration_deadline | date: "%b %-d" }}</p>
+      {%- endif %}
+    </div>
+    <div class="register-actions">
+      {%- if event.registration_url %}
+      <a class="register-button" href="{{ event.registration_url }}" aria-label="Register for the {{ event.title | escape }}">Register</a>
+      {%- endif %}
+      <a class="register-details" href="{{ event.url | relative_url }}" aria-label="Details for the {{ event.title | escape }}">Details</a>
+    </div>
+  </article>
+  {%- endfor %}
+</section>
+<script>
+  (function () {
+    var section = document.currentScript.previousElementSibling;
+    var d = new Date();
+    var today = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    var limit = parseInt(section.getAttribute("data-limit"), 10);
+    var shown = 0;
+    section.querySelectorAll(".register-card").forEach(function (card) {
+      var over = card.getAttribute("data-ends") < today;
+      card.hidden = over || shown >= limit;
+      if (!card.hidden) shown++;
+      var button = card.querySelector(".register-button");
+      if (button && card.getAttribute("data-closes") < today) {
+        var closed = document.createElement("span");
+        closed.className = "register-closed";
+        closed.textContent = "Registration closed";
+        button.replaceWith(closed);
+      }
+    });
+    if (!shown) section.hidden = true;
+  })();
+</script>
+{%- endif %}

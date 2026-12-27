@@ -123,7 +123,7 @@ html.menu-open
   margin: 0
   padding: 0
   border: 0
-  background: rgba(2, 6, 10, 0)
+  background: rgba(2, 8, 5, 0)
   color: $light
   transition: background .3s ease
 
@@ -131,7 +131,7 @@ html.menu-open
     background: transparent
 
   &.is-open
-    background: rgba(2, 6, 10, .6)
+    background: rgba(2, 8, 5, .6)
 
 .site-menu-panel
   position: absolute
@@ -144,7 +144,7 @@ html.menu-open
   box-sizing: border-box
   padding: 0 1.5em 1.5em
   overflow-y: auto
-  background: rgba(5, 11, 18, .97)
+  background: rgba($deep, .97)
   border-left: 1px solid rgba($light, .08)
   opacity: 0
   transition: opacity .3s ease
@@ -225,7 +225,7 @@ html.menu-open
 // The big menu titles' lettering, shared with page titles styled like the
 // menu (every page's <h1>, see `.menu-title` above).
 .site-menu-title, .menu-title > header h1
-  font-family: "Raleway", "Helvetica Neue", Arial, sans-serif
+  font-family: $title-family
   font-size: clamp(1.6rem, 1.1rem + 2.2vw, 2.7rem)
   font-weight: 400
   line-height: 1.1
@@ -262,18 +262,22 @@ html.menu-open
   opacity: 1
   transform: scale(1.4)
 
-// A letter under the sweeping highlight is shown inverted.
+// A letter under the sweeping highlight gets a faint emerald tint and glow.
+// It used to flip to a solid white block with dark text, which was too loud.
+// The slow fade-out leaves a soft trail behind the sweep, like a shimmer.
 // Letters of one word stay together, so a long title wraps between words.
 .site-menu-word
   white-space: nowrap
 
 .site-menu-letter
   display: inline-block
-  transition: background .08s, color .08s
+  transition: background .45s ease-out, color .45s ease-out, text-shadow .45s ease-out
 
   &.is-lit
-    background: $light
-    color: #050b12
+    background: rgba($emerald-light, .16)
+    color: $emerald-pale
+    text-shadow: 0 0 .35em rgba($emerald-light, .55)
+    transition: background .12s, color .12s, text-shadow .12s
 
 .site-menu-sub
   display: flex
@@ -350,3 +354,163 @@ html.menu-open
   .site-menu, .site-menu-panel, .site-menu-sub, .site-menu-social,
   .site-menu-item::before, .site-menu-item::after
     transition: none !important
+
+// Header links (_includes/header_nav.html): on wide screens the menu's top
+// items sit across the header in MENU's small spaced capitals, and the MENU
+// button is hidden. Get Involved and Events open a dropdown of their pages on
+// hover or keyboard focus. Below 60em the links are hidden and MENU is used.
+.header-nav
+  display: none
+  margin: 0 0 0 auto
+
+@media (min-width: 60em)
+  .header-nav
+    display: flex
+    align-items: center
+    gap: 1.25em
+
+  body > header .menu-toggle
+    display: none
+
+.header-nav-list
+  display: flex
+  gap: .25em
+  margin: 0
+  padding: 0
+  list-style: none
+
+.header-nav-item
+  position: relative
+  margin: 0
+
+.header-nav a
+  display: block
+  margin: 0
+  color: rgba($light, .85)
+  font-size: .8em
+  font-weight: $heading-weight
+  letter-spacing: .18em
+  text-transform: uppercase
+  text-decoration: none
+  white-space: nowrap
+  transition: color .2s
+
+  &:hover, &:focus-visible
+    color: $light
+    text-decoration: none
+
+  &:focus-visible
+    outline: 2px solid $link-color
+    outline-offset: 2px
+
+.header-nav-link
+  padding: .5em .9em
+
+// The current section: a thin emerald line under it.
+.header-nav-link[aria-current]
+  color: $light
+  box-shadow: inset 0 -2px 0 rgba($emerald-light, .8)
+
+// A small chevron after items that have a dropdown.
+.header-nav-item.has-sub > .header-nav-link::after
+  content: ""
+  display: inline-block
+  width: .38em
+  height: .38em
+  margin: 0 0 .2em .55em
+  border-right: 1.5px solid currentColor
+  border-bottom: 1.5px solid currentColor
+  transform: rotate(45deg)
+  opacity: .7
+
+.header-nav-sub
+  position: absolute
+  top: 100%
+  left: 0
+  z-index: 20
+  min-width: 100%
+  margin: 0
+  padding: .4em 0
+  list-style: none
+  background: rgba($deep, .97)
+  border: 1px solid rgba($light, .08)
+  border-top: 2px solid $emerald-light
+  // Hidden until the item is hovered or focused; it fades in.
+  opacity: 0
+  visibility: hidden
+  transform: translateY(-.3em)
+  transition: opacity .15s, transform .15s, visibility 0s .15s
+
+  li
+    margin: 0
+
+  a
+    padding: .6em 1.1em
+    font-size: .72em
+    font-weight: 400
+
+    &:hover, &:focus-visible, &[aria-current]
+      color: $emerald-light
+
+.header-nav-item:hover > .header-nav-sub,
+.header-nav-item:focus-within > .header-nav-sub
+  opacity: 1
+  visibility: visible
+  transform: none
+  transition: opacity .15s, transform .15s
+
+// Register for the next event, at the end of the header links: one filled
+// button like .register-button, "REGISTER | FEB 7", with the date after a
+// thin divider inside the button.
+.header-nav a.header-register
+  display: flex
+  align-items: center
+  gap: .8em
+  margin-left: .5em
+  padding: .7em 1.2em
+  border-radius: 2px
+  background: $emerald-light
+  color: $deep
+  font-size: .75em
+  font-weight: 700
+  letter-spacing: .16em
+  box-shadow: 0 0 1.2em rgba($emerald-light, .25)
+  transition: background-color .2s, transform .2s
+
+  &:hover, &:focus-visible
+    background: $emerald-pale
+    color: $deep
+    transform: translateY(-1px)
+
+.header-register-date
+  padding-left: .8em
+  border-left: 1px solid rgba($deep, .3)
+  font-weight: 600
+
+// Between 60em and 72em there isn't room for the date too, and the links
+// sit closer together so the site title stays on two lines at most.
+@media (min-width: 60em) and (max-width: 72em)
+  .header-register-date
+    display: none
+
+  .header-nav
+    gap: .75em
+
+  .header-nav-list
+    gap: 0
+
+  .header-nav-link
+    padding-inline: .6em
+
+  .header-nav a
+    letter-spacing: .14em
+
+  .header-nav a.header-register
+    margin-left: 0
+
+@media (prefers-reduced-motion: reduce)
+  .header-nav-sub
+    transform: none
+
+  .header-nav a.header-register
+    transition: none

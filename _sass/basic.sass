@@ -1,9 +1,10 @@
 @use "index" as *
 
-// Dark, moody deep-water background, used in both light and dark mode.
+// Dark, moody deep-water background in the ECAC logo's emerald greens, used in
+// both light and dark mode.
 // Soft light from the surface fades into near-black depth.
 body
-  background: #050b12
+  background: $deep
   color: $light
   font-family: $font-family
   font-weight: $font-weight
@@ -23,7 +24,9 @@ body::before
   inset: 0
   z-index: -1
   pointer-events: none
-  background: radial-gradient(ellipse 70% 45% at 30% 0%, rgba(70, 150, 170, .22), transparent 70%), radial-gradient(ellipse 55% 35% at 80% 8%, rgba(40, 110, 140, .16), transparent 70%), radial-gradient(ellipse 120% 60% at 50% 110%, rgba(0, 0, 0, .6), transparent 70%), linear-gradient(180deg, #0c2a38 0%, #08202d 30%, #061722 60%, #050b12 100%)
+  // The faint emerald net from the ECAC social posts sits on top of the water.
+  // It is drawn only near the edges, so text in the middle stays on plain water.
+  background: url("/assets/images/net_emerald.webp") center / cover no-repeat, radial-gradient(ellipse 70% 45% at 30% 0%, rgba(60, 160, 105, .2), transparent 70%), radial-gradient(ellipse 55% 35% at 80% 8%, rgba(30, 115, 75, .16), transparent 70%), radial-gradient(ellipse 120% 60% at 50% 110%, rgba(0, 0, 0, .6), transparent 70%), linear-gradient(180deg, #0b2a22 0%, #08211a 30%, #061812 60%, $deep 100%)
 
 h1, h2, h3, h4, h5, h6
   font-weight: $heading-weight
@@ -33,6 +36,12 @@ b, strong, th
 
 p
   text-align: justify
+
+// On phones, justified Montserrat leaves wide gaps between words, so paragraphs
+// are left-aligned there.
+@media (max-width: 40em)
+  p
+    text-align: left
 
 // A paragraph with an email address is left-aligned: the long address can't
 // break, so justifying stretches the words before it into wide gaps on phones.

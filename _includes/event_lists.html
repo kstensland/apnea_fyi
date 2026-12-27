@@ -6,10 +6,16 @@
     passes 3). The standalone Events page passes neither and shows them all.
   - `noun`: the word in the headings, "Upcoming <noun>" and "Past <noun>"
     (default "Events"; the Competitions page passes "Competitions").
+  - `register_cards`: show the upcoming events as the home page's
+    registration cards (register_cards.html, with Register buttons) instead
+    of plain event cards (the Competitions page uses this).
 {%- endcomment -%}
 {%- assign noun = include.noun | default: "Events" -%}
 <section class="event-list" id="upcoming-events">
   <h2>{% if include.link_headings %}<a href="{{ '/events/#upcoming-events' | relative_url }}">Upcoming {{ noun }}</a>{% else %}Upcoming {{ noun }}{% endif %}</h2>
+  {%- if include.register_cards %}
+  {% include register_cards.html %}
+  {%- else %}
   {%- assign events = site.events | sort: "event_date" -%}
   {% for event in events %}
     <a class="event-card" href="{{ event.url | relative_url }}">
@@ -20,6 +26,7 @@
       </span>
     </a>
   {% endfor %}
+  {%- endif %}
 </section>
 
 <section class="event-list past-events" id="past-events">

@@ -10,4 +10,4 @@ article_class: menu-text
 
 Emerald City Apnea Challenge hosts freediving competitions in the greater Seattle area. We typically host two to three pool competitions and one depth competition annually. Open an event for its date, location, map and registration link. Past events have official AIDA results, photos and livestreams.
 
-{% include event_lists.html noun="Competitions" %}
+{% include event_lists.html noun="Competitions" register_cards=true %}

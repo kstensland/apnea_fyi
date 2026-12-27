@@ -11,19 +11,42 @@ layout: default
     <p class="event-lead">{% include event_description.html event=page %}</p>
   </header>
 
-  <dl class="event-details">
-    <dt>Date</dt>
-    <dd><time datetime="{{ page.event_date | date_to_xmlschema }}">{{ date_text }}</time></dd>
+  <!-- Date, place and a big Register button, right under the title. -->
+  <div class="event-register">
+    <dl class="event-details">
+      <dt>Date</dt>
+      <dd><time datetime="{{ page.event_date | date_to_xmlschema }}">{{ date_text }}</time></dd>
 
-    {% if page.location %}
-      <dt>Location</dt>
-      <dd>{{ page.location | escape }}</dd>
+      {% if page.location %}
+        <dt>Location</dt>
+        <dd>{{ page.location | escape }}</dd>
+      {% endif %}
+
+      {% if page.registration_deadline and page.registration_url %}
+        <dt>Register by</dt>
+        <dd><time datetime="{{ page.registration_deadline | date: '%Y-%m-%d' }}">{{ page.registration_deadline | date: "%B %-d, %Y" }}</time></dd>
+      {% endif %}
+    </dl>
+
+    {% if page.registration_url %}
+      {%- assign closes = page.registration_deadline | default: page.event_date | date: "%Y-%m-%d" %}
+      <a class="register-button" href="{{ page.registration_url }}" data-closes="{{ closes }}">Register</a>
+      <script>
+        (function () {
+          // After the deadline (or the event day) the button becomes a note.
+          var button = document.currentScript.previousElementSibling;
+          var d = new Date();
+          var today = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+          if (button.getAttribute("data-closes") < today) {
+            var closed = document.createElement("span");
+            closed.className = "register-closed";
+            closed.textContent = "Registration closed";
+            button.replaceWith(closed);
+          }
+        })();
+      </script>
     {% endif %}
-  </dl>
-
-  {% if page.registration_url %}
-    <div class="more"><a href="{{ page.registration_url }}">Register</a></div>
-  {% endif %}
+  </div>
 
   {% if page.map_query %}
     {% include event_map.html query=page.map_query label=page.location %}

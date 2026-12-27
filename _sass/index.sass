@@ -3,12 +3,26 @@
 
 $font-size: calc(1.0rem + 0.2vw) !default
 $font-weight: 400 !default
-$font-family: "PT Sans", -apple-system, "Helvetica Neue", "Segoe UI", "Roboto", sans-serif !default
+$font-family: "Montserrat", -apple-system, "Helvetica Neue", "Segoe UI", "Roboto", sans-serif !default
+// The big capital titles (page titles, menu, section headings). Same family as
+// the body since the switch to Montserrat, the ECAC social posts' font; kept as
+// its own variable so the titles can take a different font again.
+$title-family: "Montserrat", "Helvetica Neue", Arial, sans-serif !default
 $heading-weight: 600 !default
 $line-height: 1.6 !default
-$link-color: #68f !default
-$dark: #111318 !default
-$light: #eeeeee !default
+// Emerald greens from the ECAC social posts (make_cards.py / make_posts.py).
+$emerald: #2c6a40 !default
+$emerald-light: #8fbf8a !default
+$emerald-pale: #b9d6b0 !default
+$link-color: $emerald-light !default
+// Base colors, tinted toward the ECAC logo: its near-black green, and the pale
+// mint of the gem's lightest facets for text.
+$dark: #0f1612 !default
+$light: #e8f0e8 !default
+// The deepest background color (bottom of the page, dark text on light buttons).
+$deep: #040b07 !default
+// Form fields, dropdowns and the active results tab.
+$field: #0b2418 !default
 
 @function reduce ($percent)
   @return rgba(color.mix($dark, $light), math.div($percent, 100))

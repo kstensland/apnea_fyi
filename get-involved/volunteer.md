@@ -56,6 +56,8 @@ photos:
 
 ## Medic
 
+Reach out to <a href="mailto:emeraldcityapneachallenge@gmail.com">emeraldcityapneachallenge@gmail.com</a>.
+
 ## Announcer
 
 Four minutes before the start of the next performance, announce the name of the athlete(s), the country they are representing, their announced performance, and the discipline they are performing. For example:
@@ -101,10 +103,20 @@ The competition platform boat would need to show up at the dive location a coupl
 
 ## Check-in
 
+Reach out to <a href="mailto:emeraldcityapneachallenge@gmail.com">emeraldcityapneachallenge@gmail.com</a>.
+
 ## Ferrier
+
+Reach out to <a href="mailto:emeraldcityapneachallenge@gmail.com">emeraldcityapneachallenge@gmail.com</a>.
 
 ## GoPro Operator
 
+Reach out to <a href="mailto:emeraldcityapneachallenge@gmail.com">emeraldcityapneachallenge@gmail.com</a>.
+
 ## Timers
 
+Reach out to <a href="mailto:emeraldcityapneachallenge@gmail.com">emeraldcityapneachallenge@gmail.com</a>.
+
 ## Event Coordinator
+
+Reach out to <a href="mailto:emeraldcityapneachallenge@gmail.com">emeraldcityapneachallenge@gmail.com</a>.
